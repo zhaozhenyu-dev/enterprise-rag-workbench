@@ -57,7 +57,7 @@ src/rag_workbench/
 ## 运行测试
 
 ```bash
-cd projects/enterprise-rag-workbench
+cd enterprise-rag-workbench
 PYTHONPATH=src python3 -m pytest
 ```
 
@@ -93,7 +93,7 @@ PYTHONPATH=src python3 scripts/run_refusal_eval.py --scope unanswerable
 ## 启动演示页面
 
 ```bash
-cd projects/enterprise-rag-workbench
+cd enterprise-rag-workbench
 PYTHONPATH=src streamlit run streamlit_app.py
 ```
 
@@ -132,12 +132,33 @@ export DEEPSEEK_API_KEY=sk-xxx
 uvicorn rag_workbench.server:app --host 0.0.0.0 --port 8000
 ```
 
-如果本地已有模型缓存，可以设置 `FASTEMBED_CACHE`。Dockerfile 与 GitHub Actions CI 已经加入项目。
+如果本地已有模型缓存，可以设置 `FASTEMBED_CACHE`。部署到 Streamlit Community Cloud 时，入口文件为 `streamlit_app.py`，依赖由根目录的 `requirements.txt` 安装，并在 Secrets 中配置：
 
-## 下一阶段
+```toml
+DEEPSEEK_API_KEY = "你的 DeepSeek Key"
+```
 
-1. 用真实 DeepSeek API 完成端到端集成测试。
-2. 加入 Streamlit 页面和在线 Demo。
-3. 建立 50 题评测集，输出 Recall@k、MRR、引用有效性和拒答指标。
-4. 增加 PDF/Markdown 文档解析、文档删除和增量更新。
-5. 增加结构化日志、请求追踪、Docker、CI 和运行态健康检查。
+不要把真实 Key 提交到仓库。第一次在线启动时 FastEmbed 会下载 `bge-small-zh-v1.5` 模型。
+
+## 容器与持续集成
+
+GitHub Actions CI 会执行两件事：
+
+1. 安装依赖并运行全部 pytest 测试。
+2. 构建 Docker 镜像，启动 API 容器，轮询 `/health` 确认服务真正可用，再清理容器。
+
+本地构建与运行：
+
+```bash
+docker build -t enterprise-rag-workbench .
+docker run --rm -p 8000:8000 \
+  -e RAG_DATA_DIR=/tmp/rag-data \
+  enterprise-rag-workbench
+curl http://127.0.0.1:8000/health
+```
+
+## 已知限制与后续方向
+
+1. 当前评测题库偏关键词匹配，混合检索尚未显著优于 BM25；下一步加入同义改写题，验证语义向量的真实增益。
+2. 增加 PDF/Word 文档解析、文档删除和增量更新。
+3. 补充结构化日志、指标监控和更细粒度的权限控制。

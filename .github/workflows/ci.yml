@@ -24,3 +24,27 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build image
         run: docker build -t enterprise-rag-workbench:ci .
+      - name: Start and verify container
+        run: |
+          docker run --detach \
+            --name rag-ci \
+            --publish 8000:8000 \
+            --env RAG_DATA_DIR=/tmp/rag-data \
+            enterprise-rag-workbench:ci
+
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8000/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "Container did not become healthy in time."
+          docker logs rag-ci
+          exit 1
+      - name: Show container logs
+        if: always()
+        run: docker logs rag-ci || true
+      - name: Remove CI container
+        if: always()
+        run: docker rm --force rag-ci || true
