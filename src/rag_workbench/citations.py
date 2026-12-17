@@ -29,8 +29,10 @@ def build_citations(
         if not 1 <= index <= len(contexts):
             continue
         chunk = contexts[index - 1].chunk
-        excerpt = chunk.text[:excerpt_limit]
-        if len(chunk.text) > excerpt_limit:
+        readable = re.sub(r"(?m)^\s*#{1,6}\s*", "", chunk.text)
+        readable = re.sub(r"\s+", " ", readable).strip()
+        excerpt = readable[:excerpt_limit]
+        if len(readable) > excerpt_limit:
             excerpt += "..."
         citations.append(
             Citation(

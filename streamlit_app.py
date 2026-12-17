@@ -154,7 +154,7 @@ if st.button("提问", type="primary"):
                 st.write(
                     f"[{citation.index}] {citation.title}｜{citation.source}"
                 )
-                st.text(citation.quote_excerpt)
+                st.caption(citation.quote_excerpt)
         if response.contexts:
             st.subheader("检索到的资料块")
             show_contexts(response)

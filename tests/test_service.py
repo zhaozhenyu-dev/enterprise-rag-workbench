@@ -1,4 +1,5 @@
 from rag_workbench.generation import GenerationResult
+from rag_workbench.citations import build_citations
 from rag_workbench.models import Document
 from rag_workbench.service import RAGService
 from rag_workbench.embeddings import HashingEmbedder
@@ -37,6 +38,22 @@ def test_service_refuses_when_no_index(tmp_path):
     assert response.refused is True
     assert response.answer == "资料中未提及。"
     assert response.contexts == []
+
+
+def test_citation_excerpt_removes_markdown_heading_markers(tmp_path):
+    kb = KnowledgeBase(tmp_path, HashingEmbedder(64))
+    kb.ingest(
+        Document(
+            id="md",
+            title="Markdown 文档",
+            text="# 一级标题\n\n## 二级标题\n\n正文内容。",
+        )
+    )
+    contexts = kb.retrieve("正文内容", top_k=1)
+    citations = build_citations("答案。[1]", contexts)
+    assert citations
+    assert citations[0].quote_excerpt.startswith("一级标题 二级标题 正文内容")
+    assert "#" not in citations[0].quote_excerpt
 
 
 def test_generator_context_contains_clear_markers(tmp_path):

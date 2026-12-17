@@ -63,7 +63,7 @@ PYTHONPATH=src python3 -m pytest
 
 当前测试覆盖切分重叠、向量持久化、BM25、混合检索、引用校验、接口与评测函数。
 
-当前测试结果：**15 passed**。
+当前测试结果：**17 passed**。
 
 ## 运行评测
 
