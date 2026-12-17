@@ -2,11 +2,21 @@ from __future__ import annotations
 
 import time
 import uuid
+import re
 from typing import Sequence
 
 from .citations import build_citations
 from .generation import Generator
 from .models import RAGResponse
+
+
+def is_refusal(answer: str) -> bool:
+    """Distinguish a real refusal from an answer that discusses the refusal phrase."""
+    text = (answer or "").strip()
+    if not text or re.search(r"\[\d+\]", text):
+        return False
+    compact = re.sub(r"\s+", "", text).strip("。.!！")
+    return "资料中未提及" in compact and len(compact) <= 30
 
 
 class RAGService:
@@ -64,7 +74,7 @@ class RAGService:
 
         answer = generated.text.strip()
         citations = build_citations(answer, contexts)
-        refused = "资料中未提及" in answer
+        refused = is_refusal(answer)
         return RAGResponse(
             question=question,
             answer=answer,

@@ -1,7 +1,7 @@
 from rag_workbench.generation import GenerationResult
 from rag_workbench.citations import build_citations
 from rag_workbench.models import Document
-from rag_workbench.service import RAGService
+from rag_workbench.service import RAGService, is_refusal
 from rag_workbench.embeddings import HashingEmbedder
 from rag_workbench.knowledge_base import KnowledgeBase
 
@@ -54,6 +54,13 @@ def test_citation_excerpt_removes_markdown_heading_markers(tmp_path):
     assert citations
     assert citations[0].quote_excerpt.startswith("一级标题 二级标题 正文内容")
     assert "#" not in citations[0].quote_excerpt
+
+
+def test_refusal_detector_does_not_misclassify_answer_about_phrase():
+    assert is_refusal("资料中未提及。") is True
+    assert is_refusal(
+        "资料没有答案时，系统应回答“资料中未提及”，而不是使用模型常识补写 [2]。"
+    ) is False
 
 
 def test_generator_context_contains_clear_markers(tmp_path):
