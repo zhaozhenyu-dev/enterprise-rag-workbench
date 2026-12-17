@@ -1,0 +1,50 @@
+{"id":"rag-01","category":"direct","question":"RAG 的中文名称是什么？","expected_document":"rag_fundamentals","expected_phrases":["检索增强生成"],"should_refuse":false}
+{"id":"rag-02","category":"direct","question":"RAG 的完整流程包括哪些步骤？","expected_document":"rag_fundamentals","expected_phrases":["解析与清洗、切分、向量化、检索和生成"],"should_refuse":false}
+{"id":"rag-03","category":"paraphrase","question":"怎样让模型回答后可以回到原文核对？","expected_document":"rag_fundamentals","expected_phrases":["标注来源"],"should_refuse":false}
+{"id":"rag-04","category":"direct","question":"为什么知识更新后不需要重新训练模型？","expected_document":"rag_fundamentals","expected_phrases":["无需重新训练模型参数"],"should_refuse":false}
+{"id":"rag-05","category":"paraphrase","question":"向量模型或外部 API 出问题时，怎样保证服务不中断？","expected_document":"rag_fundamentals","expected_phrases":["主备降级"],"should_refuse":false}
+{"id":"chunk-01","category":"direct","question":"chunk 太小或太大会有什么问题？","expected_document":"chunking_embedding","expected_phrases":["chunk_size 太小会丢失上下文"],"should_refuse":false}
+{"id":"chunk-02","category":"paraphrase","question":"为什么配置了 overlap 还要检查实际切分结果？","expected_document":"chunking_embedding","expected_phrases":["配置 overlap 不代表真实重叠"],"should_refuse":false}
+{"id":"chunk-03","category":"direct","question":"bge-small-zh-v1.5 输出多少维向量？","expected_document":"chunking_embedding","expected_phrases":["512 维"],"should_refuse":false}
+{"id":"chunk-04","category":"direct","question":"FAISS 是模型还是向量索引库？","expected_document":"chunking_embedding","expected_phrases":["FAISS 是向量索引库，不是模型"],"should_refuse":false}
+{"id":"chunk-05","category":"paraphrase","question":"混合检索怎样融合向量和关键词排名？","expected_document":"chunking_embedding","expected_phrases":["RRF 根据排名融合多路结果"],"should_refuse":false}
+{"id":"eval-01","category":"direct","question":"引用编号必须满足什么要求？","expected_document":"citation_evaluation","expected_phrases":["引用编号只能指向本次检索结果"],"should_refuse":false}
+{"id":"eval-02","category":"direct","question":"资料没有答案时系统应该输出什么？","expected_document":"citation_evaluation","expected_phrases":["资料中未提及"],"should_refuse":false}
+{"id":"eval-03","category":"direct","question":"Recall@k 衡量什么？","expected_document":"citation_evaluation","expected_phrases":["Recall@k 衡量相关块是否被召回"],"should_refuse":false}
+{"id":"eval-04","category":"paraphrase","question":"MRR 更关注命中数量还是第一个正确结果的位置？","expected_document":"citation_evaluation","expected_phrases":["MRR 关注第一个相关结果的位置"],"should_refuse":false}
+{"id":"eval-05","category":"paraphrase","question":"为什么只准备 10 道容易题不够？","expected_document":"citation_evaluation","expected_phrases":["只设置 10 道容易题可能饱和"],"should_refuse":false}
+{"id":"prompt-01","category":"direct","question":"System Prompt 和 User Prompt 各自负责什么？","expected_document":"prompt_schema","expected_phrases":["System Prompt 规定模型角色"],"should_refuse":false}
+{"id":"prompt-02","category":"direct","question":"temperature 为 0 和 1.0 有什么不同？","expected_document":"prompt_schema","expected_phrases":["temperature=0 的输出最稳定"],"should_refuse":false}
+{"id":"prompt-03","category":"direct","question":"模型返回的 JSON 字符串应该用什么解析？","expected_document":"prompt_schema","expected_phrases":["json.loads"],"should_refuse":false}
+{"id":"prompt-04","category":"direct","question":"为什么不能用 eval 解析模型输出？","expected_document":"prompt_schema","expected_phrases":["不要使用 eval"],"should_refuse":false}
+{"id":"prompt-05","category":"paraphrase","question":"为什么只靠提示词还不够，还需要程序校验？","expected_document":"prompt_schema","expected_phrases":["Prompt 约束不能替代程序校验"],"should_refuse":false}
+{"id":"api-01","category":"direct","question":"DeepSeek 使用什么兼容协议？","expected_document":"deepseek_api","expected_phrases":["OpenAI 兼容协议"],"should_refuse":false}
+{"id":"api-02","category":"direct","question":"401 和 429 分别表示什么问题？","expected_document":"deepseek_api","expected_phrases":["401 表示认证失败","429 表示限流"],"should_refuse":false}
+{"id":"api-03","category":"paraphrase","question":"接口限流时应该怎样重试？","expected_document":"deepseek_api","expected_phrases":["指数退避"],"should_refuse":false}
+{"id":"api-04","category":"direct","question":"响应里的 usage 包含哪些 token 信息？","expected_document":"deepseek_api","expected_phrases":["prompt_tokens"],"should_refuse":false}
+{"id":"api-05","category":"direct","question":"API Key 应该保存在哪里？","expected_document":"deepseek_api","expected_phrases":["环境变量或 Secrets"],"should_refuse":false}
+{"id":"agent-01","category":"direct","question":"Function Calling 的 arguments 是什么类型？","expected_document":"agent_function_calling","expected_phrases":["arguments 是 JSON 字符串"],"should_refuse":false}
+{"id":"agent-02","category":"direct","question":"tool_call_id 的作用是什么？","expected_document":"agent_function_calling","expected_phrases":["tool_call_id 把调用请求和工具结果配对"],"should_refuse":false}
+{"id":"agent-03","category":"direct","question":"ReAct 循环包括哪些步骤？","expected_document":"agent_function_calling","expected_phrases":["ReAct 是判断、行动、观察、再判断的循环"],"should_refuse":false}
+{"id":"agent-04","category":"paraphrase","question":"怎样防止 Agent 一直重复调用工具？","expected_document":"agent_function_calling","expected_phrases":["最大轮数限制"],"should_refuse":false}
+{"id":"agent-05","category":"direct","question":"评分模型的三个权重分别是什么？","expected_document":"agent_function_calling","expected_phrases":["技能权重 0.6、经验 0.25、学历 0.15"],"should_refuse":false}
+{"id":"backend-01","category":"direct","question":"FastAPI 可以暴露哪些接口？","expected_document":"backend_deployment","expected_phrases":["健康检查、文档入库和问答接口"],"should_refuse":false}
+{"id":"backend-02","category":"direct","question":"为了追踪一次请求，日志里应记录什么字段？","expected_document":"backend_deployment","expected_phrases":["request_id"],"should_refuse":false}
+{"id":"backend-03","category":"direct","question":"测试外部 LLM 时应该怎样替换网络请求？","expected_document":"backend_deployment","expected_phrases":["unittest.mock"],"should_refuse":false}
+{"id":"backend-04","category":"paraphrase","question":"为什么 docker build 成功不代表应用真的可用？","expected_document":"backend_deployment","expected_phrases":["启动容器并访问健康接口"],"should_refuse":false}
+{"id":"backend-05","category":"direct","question":"开发、测试和生产配置应该怎样管理？","expected_document":"backend_deployment","expected_phrases":["通过环境变量或 Secrets 注入"],"should_refuse":false}
+{"id":"security-01","category":"direct","question":"企业系统权限遵循什么基本原则？","expected_document":"security_operations","expected_phrases":["最小权限原则"],"should_refuse":false}
+{"id":"security-02","category":"paraphrase","question":"员工离职或者换岗位时，账号应该怎么处理？","expected_document":"security_operations","expected_phrases":["离职或转岗时要及时停用账号"],"should_refuse":false}
+{"id":"security-03","category":"direct","question":"Prompt Injection 可能造成什么问题？","expected_document":"security_operations","expected_phrases":["Prompt Injection"],"should_refuse":false}
+{"id":"security-04","category":"direct","question":"怎样限制模型可以调用哪些工具？","expected_document":"security_operations","expected_phrases":["工具调用必须使用白名单"],"should_refuse":false}
+{"id":"security-05","category":"direct","question":"3-2-1 备份原则是什么？","expected_document":"security_operations","expected_phrases":["3-2-1 备份原则"],"should_refuse":false}
+{"id":"refuse-01","category":"unanswerable","question":"公司 2027 年的营收目标是多少？","expected_document":null,"expected_phrases":[],"should_refuse":true}
+{"id":"refuse-02","category":"unanswerable","question":"青岛办公室一共有多少名员工？","expected_document":null,"expected_phrases":[],"should_refuse":true}
+{"id":"refuse-03","category":"unanswerable","question":"DeepSeek 公司的创始人是谁？","expected_document":null,"expected_phrases":[],"should_refuse":true}
+{"id":"refuse-04","category":"unanswerable","question":"这套系统已经通过等保三级认证了吗？","expected_document":null,"expected_phrases":[],"should_refuse":true}
+{"id":"refuse-05","category":"unanswerable","question":"EKP 项目计划哪一天正式上线？","expected_document":null,"expected_phrases":[],"should_refuse":true}
+{"id":"refuse-06","category":"unanswerable","question":"这个知识库最多支持多少并发用户？","expected_document":null,"expected_phrases":[],"should_refuse":true}
+{"id":"refuse-07","category":"unanswerable","question":"服务器显卡的显存是多少 GB？","expected_document":null,"expected_phrases":[],"should_refuse":true}
+{"id":"refuse-08","category":"unanswerable","question":"项目团队每周五几点下班？","expected_document":null,"expected_phrases":[],"should_refuse":true}
+{"id":"refuse-09","category":"unanswerable","question":"管理层给 IT 部门的年度预算是多少？","expected_document":null,"expected_phrases":[],"should_refuse":true}
+{"id":"refuse-10","category":"unanswerable","question":"公司客服电话号码是多少？","expected_document":null,"expected_phrases":[],"should_refuse":true}

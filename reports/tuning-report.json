@@ -1,0 +1,142 @@
+{
+  "split": {
+    "dev": 21,
+    "test": 19
+  },
+  "selected_weights": {
+    "vector_weight": 0.1,
+    "lexical_weight": 1.0
+  },
+  "dev_results": [
+    {
+      "vector_weight": 0.1,
+      "lexical_weight": 1.0,
+      "dev": {
+        "count": 21,
+        "hit_rate": 1.0,
+        "recall": 1.0,
+        "mrr": 0.9524
+      }
+    },
+    {
+      "vector_weight": 0.25,
+      "lexical_weight": 1.0,
+      "dev": {
+        "count": 21,
+        "hit_rate": 1.0,
+        "recall": 1.0,
+        "mrr": 0.9286
+      }
+    },
+    {
+      "vector_weight": 0.5,
+      "lexical_weight": 1.0,
+      "dev": {
+        "count": 21,
+        "hit_rate": 1.0,
+        "recall": 1.0,
+        "mrr": 0.9206
+      }
+    },
+    {
+      "vector_weight": 1.0,
+      "lexical_weight": 2.0,
+      "dev": {
+        "count": 21,
+        "hit_rate": 1.0,
+        "recall": 1.0,
+        "mrr": 0.9206
+      }
+    },
+    {
+      "vector_weight": 0.75,
+      "lexical_weight": 1.0,
+      "dev": {
+        "count": 21,
+        "hit_rate": 0.9524,
+        "recall": 0.9524,
+        "mrr": 0.881
+      }
+    },
+    {
+      "vector_weight": 1.0,
+      "lexical_weight": 1.5,
+      "dev": {
+        "count": 21,
+        "hit_rate": 0.9524,
+        "recall": 0.9524,
+        "mrr": 0.881
+      }
+    },
+    {
+      "vector_weight": 1.0,
+      "lexical_weight": 1.0,
+      "dev": {
+        "count": 21,
+        "hit_rate": 0.9524,
+        "recall": 0.9524,
+        "mrr": 0.8571
+      }
+    },
+    {
+      "vector_weight": 1.5,
+      "lexical_weight": 1.0,
+      "dev": {
+        "count": 21,
+        "hit_rate": 0.9524,
+        "recall": 0.9524,
+        "mrr": 0.8571
+      }
+    },
+    {
+      "vector_weight": 2.0,
+      "lexical_weight": 1.0,
+      "dev": {
+        "count": 21,
+        "hit_rate": 0.9524,
+        "recall": 0.9524,
+        "mrr": 0.8571
+      }
+    }
+  ],
+  "holdout_hybrid": {
+    "k=1": {
+      "count": 19,
+      "hit_rate": 0.8421,
+      "recall": 0.7895,
+      "mrr": 0.8421
+    },
+    "k=3": {
+      "count": 19,
+      "hit_rate": 1.0,
+      "recall": 0.9737,
+      "mrr": 0.9035
+    },
+    "k=5": {
+      "count": 19,
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "mrr": 0.9035
+    }
+  },
+  "holdout_bm25": {
+    "k=1": {
+      "count": 19,
+      "hit_rate": 0.8421,
+      "recall": 0.7895,
+      "mrr": 0.8421
+    },
+    "k=3": {
+      "count": 19,
+      "hit_rate": 1.0,
+      "recall": 0.9737,
+      "mrr": 0.9035
+    },
+    "k=5": {
+      "count": 19,
+      "hit_rate": 1.0,
+      "recall": 1.0,
+      "mrr": 0.9035
+    }
+  }
+}
