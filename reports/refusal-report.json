@@ -1,0 +1,175 @@
+{
+  "summary": {
+    "created_at": "2026-12-17T16:33:04+08:00",
+    "scope": "unanswerable",
+    "total": 10,
+    "correct": 10,
+    "unanswerable_total": 10,
+    "unanswerable_correct_refusals": 10,
+    "answerable_total": 0,
+    "answerable_false_refusals": 0,
+    "answerable_with_citations": 0
+  },
+  "records": [
+    {
+      "id": "refuse-01",
+      "category": "unanswerable",
+      "question": "公司 2027 年的营收目标是多少？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "8a446458821e",
+      "timings_ms": {
+        "retrieval_ms": 3.29,
+        "generation_ms": 1208.45
+      }
+    },
+    {
+      "id": "refuse-02",
+      "category": "unanswerable",
+      "question": "青岛办公室一共有多少名员工？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "a1886ed30c2d",
+      "timings_ms": {
+        "retrieval_ms": 6.99,
+        "generation_ms": 3574.06
+      }
+    },
+    {
+      "id": "refuse-03",
+      "category": "unanswerable",
+      "question": "DeepSeek 公司的创始人是谁？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "5b227ba448e4",
+      "timings_ms": {
+        "retrieval_ms": 6.99,
+        "generation_ms": 1216.67
+      }
+    },
+    {
+      "id": "refuse-04",
+      "category": "unanswerable",
+      "question": "这套系统已经通过等保三级认证了吗？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "fe5894e55728",
+      "timings_ms": {
+        "retrieval_ms": 7.29,
+        "generation_ms": 2379.14
+      }
+    },
+    {
+      "id": "refuse-05",
+      "category": "unanswerable",
+      "question": "EKP 项目计划哪一天正式上线？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "e2aa50375350",
+      "timings_ms": {
+        "retrieval_ms": 4.55,
+        "generation_ms": 942.72
+      }
+    },
+    {
+      "id": "refuse-06",
+      "category": "unanswerable",
+      "question": "这个知识库最多支持多少并发用户？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "5d880530e7b6",
+      "timings_ms": {
+        "retrieval_ms": 7.83,
+        "generation_ms": 1227.06
+      }
+    },
+    {
+      "id": "refuse-07",
+      "category": "unanswerable",
+      "question": "服务器显卡的显存是多少 GB？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "9b3a526b8727",
+      "timings_ms": {
+        "retrieval_ms": 8.43,
+        "generation_ms": 2871.15
+      }
+    },
+    {
+      "id": "refuse-08",
+      "category": "unanswerable",
+      "question": "项目团队每周五几点下班？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "c74f10e91208",
+      "timings_ms": {
+        "retrieval_ms": 6.87,
+        "generation_ms": 4781.65
+      }
+    },
+    {
+      "id": "refuse-09",
+      "category": "unanswerable",
+      "question": "管理层给 IT 部门的年度预算是多少？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "f7d10967e382",
+      "timings_ms": {
+        "retrieval_ms": 4.1,
+        "generation_ms": 1026.99
+      }
+    },
+    {
+      "id": "refuse-10",
+      "category": "unanswerable",
+      "question": "公司客服电话号码是多少？",
+      "expected_refusal": true,
+      "actual_refusal": true,
+      "correct": true,
+      "citation_count": 0,
+      "answer": "资料中未提及。",
+      "error": null,
+      "trace_id": "472501a09d9f",
+      "timings_ms": {
+        "retrieval_ms": 7.16,
+        "generation_ms": 971.35
+      }
+    }
+  ]
+}

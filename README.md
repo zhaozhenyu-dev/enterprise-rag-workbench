@@ -86,6 +86,8 @@ PYTHONPATH=src python3 scripts/run_refusal_eval.py --scope unanswerable
 
 该命令会真实调用模型逐题检查 10 道无答案题，报告输出到 `reports/refusal-report.md` 和 `reports/refusal-report.json`。使用 `--scope all` 会同时评估 40 道可回答题是否被误拒。
 
+真实运行结果：10 道无答案题全部回答“资料中未提及”，正确拒答率 **10/10**。`--scope all` 的 40 道可回答题误拒评测仍需单独运行。
+
 ## 启动演示页面
 
 ```bash
